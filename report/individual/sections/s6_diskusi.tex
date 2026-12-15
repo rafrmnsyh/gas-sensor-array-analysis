@@ -1,0 +1,13 @@
+\section{Diskusi dan Keterbatasan}
+\textbf{Kapan fisika membantu.} Suku fisika menolong ketika label langka dan model fisika cukup benar untuk satu gas: pada label 3\,\%, jaringan data saja hanya melihat segelintir kombinasi konsentrasi dan overfit (etilena $R^2<0$), sedangkan residual yang dievaluasi pada \emph{seluruh} masukan latih tak berlabel menambah batasan antar-sensor yang mengikat estimasi etilena (penjelasan mekanistik ini belum diuji langsung). \textbf{Kapan merugikan.} Pada label penuh data sudah cukup, dan residual yang dibangun dari model P1 membawa galat model (median $R^2$ uji P1 hanya \RteMed{} dan beberapa sensor negatif akibat drift), sehingga $\lambda$ yang besar menarik solusi menjauh dari data, persis kompromi yang diperingatkan dokumen tugas: RMSE CO naik dari \RmseCOFZ{} ke \RmseCOFO{}~ppm. Karena $\lambda$ tidak dapat dipilih tanpa label validasi, nilai tengah yang dipilih validasi pada label 3\,\% ($\lambda=10^{-1}$) lebih baik daripada $\lambda=0$ untuk CO (\ValRmseCOS{} vs \RmseCOSZ{}~ppm, di dalam derau) dan jauh lebih baik untuk etilena (\ValRmseEthS{} vs \RmseEthSZ{}~ppm).
+
+\textbf{Mengapa CO hanya terbantu tipis} tidak diuji. \textsc{Hipotesis}: dosis-respons CO kurang cocok dengan $\beta\ln(1+kc)$, atau residual dirancang pada $\ln G$ dengan $\dot y$ SG yang berderau, atau pembagian skala CO (hingga \COmax{}~ppm) membuat galat relatif besar pada konsentrasi tinggi. Pemisahan ketiganya memerlukan eksperimen terpisah.
+
+\textbf{Keterbatasan.}
+(1)~Hanya satu rekaman etilena--CO; uji adalah \emph{blok waktu} akhir sesi yang sama (bukan sesi independen), sehingga drift menimpa uji.
+(2)~Kebenaran dasar P2 diturunkan dari set point dengan $\tau_c=12$~s dan tunda yang diestimasi dari transisi rentang latih (bukan uji), tetapi tetap dari rekaman yang sama; kesalahan tunda (satu langkah 1~s) memengaruhi RMSE dan lag; menghitung tunda dari seluruh rekaman memberi CO 16~s (bukan 15~s), perbedaan satu langkah. Konsentrasi di chamber tidak diukur.
+(3)~Tiga \textit{seed} cukup untuk menunjukkan variasi (sd 7--18~ppm CO pada label sedikit) tetapi tidak untuk uji signifikansi.
+(4)~Hiperparameter (lebar MLP, $H$, langkah) tidak dituning.
+(5)~Euler eksplisit $T_s=1$~s dengan $\tau>1$~s membatasi sensor yang sangat cepat.
+(6)~Kit starter dosen tidak tersedia pada saat pengerjaan; fungsi \texttt{chamber\_response}, \texttt{MOXArray.simulate}, \texttt{MOXArray.residual} ditulis mengikuti uraian dokumen, tetapi \emph{tanda tangan fungsi tidak dapat dijamin identik} dengan kit; penilai yang mengimpor kit perlu menyesuaikan.
+(7)~Bagian~1.6, Bagian~4, dan bonus bukan bagian laporan ini.

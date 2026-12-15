@@ -1,0 +1,23 @@
+{
+ "raw_sha256_match": {
+  "ethylene_CO.txt": true,
+  "ethylene_methane.txt": true
+ },
+ "part2_keys_ok": true,
+ "part2_lengths_ok": true,
+ "part3_grid_keys": 15,
+ "part3_entry_ok": true,
+ "part3_physics_only": true,
+ "part3_no_extra_top_keys": true,
+ "part1_metrics_exists": true,
+ "n_gp_scripts": 11,
+ "n_figures": 11,
+ "every_gp_has_pdf": true,
+ "matplotlib_used": false,
+ "latex_undefined_refs": 0,
+ "latex_overfull_big": 0,
+ "report_pages": 9,
+ "report_has_question_marks": false,
+ "cited_keys_missing_in_bib": [],
+ "bib_unused": []
+}

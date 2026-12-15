@@ -1,0 +1,30 @@
+\documentclass[conference,10pt]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath,amssymb,booktabs,graphicx,cite,url,microtype}
+\usepackage[font=footnotesize,labelfont=bf]{caption}
+\graphicspath{{../../results/figures/}}
+\input{../../results/tables/numbers.tex}
+\newcommand{\tbl}[1]{\input{../../results/tables/#1}}
+\newcommand{\etil}{C$_2$H$_4$}
+\addto\captionsindonesian{\renewcommand{\abstractname}{Abstrak}}
+\AtBeginDocument{\renewcommand{\IEEEkeywordsname}{Kata Kunci}\renewcommand{\abstractname}{Abstrak}}
+\begin{document}
+\title{Pengolahan Sinyal dan \textit{Physics-Informed Neural Network} untuk Larik 16 Sensor MOX pada Campuran Gas Dinamis Etilena--CO (UCI 322)}
+\author{\IEEEauthorblockN{Mochamad Rafly Firmansyah (NRP 2042241130)}
+\IEEEauthorblockA{Departemen Teknik Instrumentasi, Fakultas Vokasi, Institut Teknologi Sepuluh Nopember\\
+Bagian laporan kelompok EAS Sistem Pengolahan Sinyal, Ganjil 2026/2027 --- dataset UCI 322}}
+\maketitle
+\input{sections/abstrak}
+\input{sections/s1_pendahuluan}
+\input{sections/s2_data}
+\input{sections/s3_fisika}
+\input{sections/s4_pinn}
+\input{sections/s5_hasil}
+\input{sections/s6_diskusi}
+\input{sections/s7_kesimpulan}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\appendix
+\input{sections/lampiran}
+\end{document}

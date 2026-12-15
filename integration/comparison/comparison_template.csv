@@ -1,0 +1,13 @@
+aspek,uci322,uci308,uci270,sumber_uci322
+jumlah_sensor,16,TBD,TBD,header berkas + halaman UCI (diverifikasi)
+jenis_sensor,"Figaro TGS2600/2602/2610/2620 (4 unit tiap tipe)",TBD,TBD,halaman UCI
+gas_target,"etilena+CO; etilena+metana (campuran biner dinamis)",TBD,TBD,halaman UCI
+kondisi_eksperimen,"chamber 60 ml; 300 ml/min; set point acak tiap 80-120 s; ~12 jam kontinu",TBD,TBD,halaman UCI + paper Fonollosa 2015
+frekuensi_cuplik_hz,"100 (median dt = 0.01 s, diverifikasi)",TBD,TBD,data_validation
+struktur_data,"2 berkas teks; 19 kolom; 4.208.261 (CO) dan 4.178.504 (metana) baris",TBD,TBD,data_validation
+label,"set point konsentrasi (ppm) 2 gas",TBD,TBD,header
+temuan_kualitas,"kanal 2 rusak (19.83% <=0) hanya berkas CO; jitter cap waktu; pemanasan < 1200 s",TBD,TBD,validation_uci322.json
+metode_prapemrosesan,"grid 100 Hz, FIR Kaiser 80 dB, desimasi 100->10->1 Hz",TBD,TBD,preprocessing.py
+karakteristik_sinyal,"99% daya < 0.05 Hz; garis ~40 Hz",TBD,TBD,part1_metrics.json
+hasil_utama,"lihat laporan individual 322",TBD,TBD,part2/part3 JSON
+keterbatasan,"drift baseline beberapa sensor; satu rekaman per campuran",TBD,TBD,drift_diag.json

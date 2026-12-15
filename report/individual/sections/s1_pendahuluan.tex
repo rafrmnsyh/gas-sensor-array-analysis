@@ -1,0 +1,6 @@
+\section{Pendahuluan}
+Larik sensor gas MOX murah dan sensitif, tetapi dinamikanya lambat: perubahan konsentrasi yang cepat tersamarkan oleh waktu respons sensor dan oleh pencampuran di chamber, sehingga penaksiran konsentrasi seketika menjadi masalah balik dinamik \cite{fonollosa_2015}. \textit{Physics-informed neural network} (PINN) menambahkan residual persamaan fisika ke fungsi rugi sehingga data tak berlabel ikut membatasi solusi \cite{raissi_2019,karniadakis_2021}.
+
+Laporan ini adalah bagian dari tugas kelompok tiga dataset UCI: UCI~322 etilena--CO (bagian penulis) \cite{uci322}, UCI~308 modulasi aliran \cite{uci308,ziyatdinov_2015}, dan UCI~270 \textit{drift} \cite{uci270,vergara_2012,rodriguezlujan_2014} yang dikerjakan anggota lain. Bagian 1.6 dan Bagian~4 dokumen tugas (UCI~308) serta bonus (UCI~270) \textbf{tidak} dikerjakan di sini.
+
+Kontribusi: (i) verifikasi ulang temuan kualitas data UCI~322 dengan kode sendiri; (ii) algoritma Materi 1--3 yang ditulis sendiri dan diverifikasi terhadap SciPy; (iii) identifikasi parameter fisika per sensor (P1) beserta ablasi; (iv) studi kapan suku fisika membantu penaksiran konsentrasi pada label sedikit (P2). Semua angka berasal dari kode di repositori; kode dan perintah reproduksi tercantum di \texttt{README.md}.

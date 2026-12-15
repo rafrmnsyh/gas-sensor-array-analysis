@@ -1,0 +1,7 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.2
+torch==2.15.0+cpu
+pytest==9.2.0
+# opsional (hanya QA render PDF): pymupdf

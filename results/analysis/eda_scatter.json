@@ -1,0 +1,13 @@
+{
+ "n_plateaus": 233,
+ "n_co_only": 52,
+ "n_c2h4_only": 63,
+ "n_zero": 75,
+ "lnG_zero_mean": 7.127750661816702,
+ "pearson_lin_co": 0.6861841145900749,
+ "pearson_loglin_co": 0.6894556317828348,
+ "slope_lnG_vs_ln_c_co": 0.20073633661812532,
+ "pearson_lin_c2h4": 0.913192311296279,
+ "pearson_loglin_c2h4": 0.9237557575309522,
+ "slope_lnG_vs_ln_c_c2h4": 0.35304919072226415
+}

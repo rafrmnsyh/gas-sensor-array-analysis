@@ -1,0 +1,9 @@
+\section{Fitur Domain Waktu per Sensor}
+Definisi (sampel 1~Hz, $t\ge1200$~s, konduktansi $S$; $N$ sampel, $\bar x$ rerata): $\sigma=\sqrt{\tfrac1{N-1}\sum(x-\bar x)^2}$, $\mathrm{RMS}=\sqrt{\tfrac1N\sum x^2}$, p2p $=\max-\min$, skew $=m_3/m_2^{3/2}$, kurt $=m_4/m_2^{2}$ (non-\textit{excess}), $m_k=\tfrac1N\sum(x-\bar x)^k$. Fitur ini dipakai untuk membandingkan kanal dan menemukan kanal rusak (kanal~2: skew 6.4, kurt 65.4), bukan sebagai masukan P2.
+\begin{table*}[t]\centering\caption{Fitur domain waktu, etilena--CO (kiri) dan etilena--metana (kanan); satuan konduktansi cacahan.}\label{tb:feat}
+\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{minipage}{.49\textwidth}\centering\tbl{tbl_features_co.tex}\end{minipage}\hfill
+\begin{minipage}{.49\textwidth}\centering\tbl{tbl_features_me.tex}\end{minipage}
+\end{table*}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{fig_warmup}\caption{Transien pemanasan 15 menit pertama (10~Hz; skala simlog); data sebelum 1200~s tidak dipakai.}\label{fg:warm}\end{figure}
+\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{fig_corr}\caption{Korelasi Pearson antarkanal ($\ln G$, $t\ge1200$~s). Korelasi tinggi tidak hanya ditentukan tipe sensor: ch5 dan ch13 (keduanya TGS2610) 0.94, sedangkan ch9 (TGS2602) dan ch5 hanya 0.36 pada etilena--CO.}\label{fg:corr}\end{figure*}

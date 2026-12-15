@@ -1,0 +1,21 @@
+{
+ "setup": {
+  "H": 10,
+  "window_s": 21,
+  "hidden": 64,
+  "steps": 1500,
+  "val_range_s": [
+   19440,
+   24000
+  ],
+  "test_range_s": [
+   24000,
+   42088
+  ],
+  "residual_norm": "r_i / std(ydot_i) di rentang latih",
+  "residual_evaluated_on": "masukan rentang latih saja (bukan masukan uji)",
+  "truth": "c_chamber = chamber_response(set point, tau_c=12 s, tunda 15/18 s, dari rentang latih)",
+  "figure_window_start_s": 31200
+ },
+ "runtime_s": 384.2212553024292
+}

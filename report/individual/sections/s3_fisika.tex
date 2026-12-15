@@ -1,0 +1,8 @@
+\section{Model Fisika}
+\textbf{Chamber.} Dengan pencampuran sempurna, $\tau_c\,\dot c=c_{\text{in}}(t-t_d)-c$, $\tau_c=V/Q=60/300~\text{min}=12$~s. Dengan ZOH pada $T_s=1$~s: $c[n]=a\,c[n-1]+(1-a)\,c_{\text{in}}[n-n_d]$, $a=e^{-T_s/\tau_c}$ (fungsi \texttt{chamber\_response}); $n_d=\ModelDelayCO$~s untuk CO dan \ModelDelayEth~s untuk etilena (median tunda fit 1.5 dari transisi rentang latih saja). \\
+\textbf{Sensor MOX.} Untuk sensor $i$, $y_i=\ln G_i$:
+\begin{align}
+\tau_i^{\pm}\dot y_i&=y_i^{\text{eq}}(c_X,c_E)-y_i,\\
+y_i^{\text{eq}}&=g_{0,i}+\beta_i\ln\!\left(1+k_{X,i}c_X+k_{E,i}c_E\right),
+\end{align}
+dengan $c_X$ (CO) dan $c_E$ (etilena) ternormalisasi (dibagi 100 dan 10~ppm); $\tau^+$ dipakai bila $y^{\text{eq}}\ge y$, selain itu $\tau^-$. Euler eksplisit $y[n{+}1]=y[n]+\tfrac{T_s}{\tau}(y^{\text{eq}}[n]-y[n])$ stabil bila $T_s<2\tau$; agar terjamin, $\tau=1+e^{\theta}$~s ($\tau>1$~s) dan $k\ge0$ lewat \textit{softplus}. Kanal~2 tidak dimodelkan.
