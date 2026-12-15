@@ -54,3 +54,15 @@ Dihapus: satu file uji `ref3_Fonollosa2015.pdf` buatan saya sendiri (isinya HTML
 
 ## 8. Rekomendasi lanjutan
 Urutan: (1) unduhan 322 selesai → hash + ekstrak; (2) `DATASET_DOCUMENTATION_UCI322.md` + `EAS_REQUIREMENT_MATRIX.md`; (3) loader chunked + validasi (temuan dosen: kanal 2 rusak, jitter cap waktu, pemanasan <1200 s); (4) cache 1 Hz; (5) EDA; (6) Bagian 1–3; (7) GNUPlot; (8) laporan; (9) integrasi.
+
+---
+## 9. Pembaruan akhir (setelah eksekusi V5.0)
+| Item V4/V5 | Hasil akhir |
+|---|---|
+| Unduhan UCI 322 oleh agen | Dihentikan (curl terputus berulang, server tanpa resume); pengguna mengunduh manual → 2 berkas diverifikasi SHA-256 |
+| Kode, hasil, figur, laporan UCI 322 | Selesai: lihat `docs/FINAL_QA_REPORT.md` (17 tes lulus; 11 figur GNUPlot; laporan 9 halaman) |
+| Verifikasi 308/270 | Dibatalkan sesuai V5 (data tetap di `data/raw/`, tidak dianalisis, tidak di Git) |
+| Referensi | 6 dari 8 PDF dibaca; [2] dan [7] tidak tersedia |
+| Konflik V5 vs dosen (D1) | Diputuskan pengguna: ikuti spesifikasi dosen penuh |
+| Perubahan terhadap V4 | `docs/DATASET_DOCUMENTATION.md` (V4) → `DATASET_DOCUMENTATION_UCI322.md`; tunda model diubah ke nilai dari rentang latih (15/18 s) setelah QA menemukan kebocoran data uji |
+| Keputusan D2/D3 | **Masih terbuka**: kit starter dosen, nama anggota, tenggat |
