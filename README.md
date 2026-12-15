@@ -1,8 +1,8 @@
-# EAS-GAS-SENSOR-ANALYSIS — UCI 322 (Gas Sensor Array under Dynamic Gas Mixtures)
+# Gas Sensor Array Analysis — UCI 322 (Gas Sensor Array under Dynamic Gas Mixtures)
 
 Proyek EAS Sistem Pengolahan Sinyal (Ganjil 2026/2027, dosen Ahmad Radhy). Repositori **kelompok**; bagian yang sudah dikerjakan di sini = **UCI 322 etilena–CO** (Bagian 1.1–1.5, 2, 3 dokumen tugas). UCI 308 (Bagian 1.6, 4) dan UCI 270 (bonus) adalah tanggung jawab anggota lain — hanya template di `integration/`.
 
-> **Status:** repositori **lokal**, belum dipublikasikan ke GitHub. Tidak ada `git push` dilakukan.
+> **Dua bagian:** (1) UCI 322 individual (PINN, laporan `report/individual`) — folder-folder di bawah; (2) **analisis seragam UCI 322 + 308 + 270 + dasbor Rust + laporan + PPT** — lihat [`gas_dashboard/`](gas_dashboard/README.md).
 
 ## Tujuan dan dataset
 Menaksir dinamika sensor MOX dan konsentrasi gas dari larik 16 sensor (100 Hz, ±12 jam) memakai algoritma pengolahan sinyal buatan sendiri dan model berpandu fisika (PyTorch). Dataset: UCI 322, DOI 10.24432/C5WP4C ([halaman](https://archive.ics.uci.edu/dataset/322/gas)). Penggunaan: riset non-komersial (teks halaman UCI; field lisensi API kosong).

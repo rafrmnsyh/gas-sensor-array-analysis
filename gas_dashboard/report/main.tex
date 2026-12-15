@@ -1,0 +1,80 @@
+\documentclass[conference,10pt]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath,amssymb,booktabs,graphicx,cite,url,microtype}
+\usepackage[font=footnotesize,labelfont=bf]{caption}
+\graphicspath{{../results/figures/}}
+\input{../results/tables/numbers.tex}
+\newcommand{\tbl}[1]{\input{../results/tables/#1}}
+\AtBeginDocument{\renewcommand{\IEEEkeywordsname}{Kata Kunci}\renewcommand{\abstractname}{Abstrak}}
+\begin{document}
+\title{Pengolahan Sinyal Seragam untuk Larik Sensor Gas pada Tiga Dataset UCI (322, 308, 270) beserta Dasbor Rust}
+\author{\IEEEauthorblockN{Mochamad Rafly Firmansyah (NRP 2042241130)}
+\IEEEauthorblockA{Departemen Teknik Instrumentasi, Fakultas Vokasi, Institut Teknologi Sepuluh Nopember\\
+Laporan gabungan EAS Sistem Pengolahan Sinyal, Ganjil 2026/2027}}
+\maketitle
+\begin{abstract}
+Tiga dataset larik sensor gas dari UCI---322 (campuran dinamis etilena--CO), 308 (modulasi aliran) dan 270 (\textit{drift} 10 batch)---diolah dengan \emph{satu} pipeline yang sama: penghalusan Savitzky--Golay, tujuh fitur ringkas per sensor, PCA, dan empat model (RF, kNN, SVM, linear) dengan validasi silang berkelompok 5-lipatan dan \textit{seed} 2026. Keluaran pipeline (tensor $X(N,L,C)$, matriks fitur, metrik, dan figur) berformat identik, dan semuanya dapat dijelajahi pada satu dasbor Rust. Semua model mengalahkan baseline pada ketiga dataset. Galat terbaik pada target utama: UCI~322 CO RMSE \RmseUA{}~ppm (baseline \DummyUA{}), UCI~308 etanol 0.144~ppm lewat kNN (baseline 0.332), UCI~270 \RmseUC{}~ppmv (baseline \DummyUC{}). Hasil UCI~308 ($N=58$) dan UCI~270 (uji lintas batch) harus dibaca dengan hati-hati; keterbatasan dibahas.
+\end{abstract}
+\begin{IEEEkeywords}sensor gas MOX, pengolahan sinyal, PCA, validasi silang berkelompok, dasbor Rust\end{IEEEkeywords}
+
+\section{Pendahuluan}
+Larik sensor gas semikonduktor oksida logam (MOX) peka silang dan mengalami \textit{drift}, sehingga hasil suatu metode pada satu dataset sulit dibandingkan dengan dataset lain bila prapemrosesan dan protokol evaluasinya berbeda. Laporan ini menyeragamkan keduanya untuk tiga dataset UCI: 322 \cite{uci322,fonollosa_2015}, 308 \cite{uci308,ziyatdinov_2015}, dan 270 \cite{uci270,vergara_2012,rodriguezlujan_2014}. Kontribusi: (i) skema data dan pipeline tunggal, (ii) tabel metrik lintas dataset dengan baseline yang sama, (iii) dasbor Rust yang menjalankan pipeline yang sama dan menampilkan perbandingannya. Pengerjaan PINN untuk UCI~322 (Bagian~\ref{sec:pinn}) dirangkum dari laporan sebelumnya dan tidak dihitung ulang di sini.
+
+\section{Dataset}
+\begin{table}[t]\centering\caption{Bentuk data setelah penyeragaman ($N$ sampel, $L$ titik, sensor, fitur).}\label{tb:data}\scriptsize\tbl{data.tex}\end{table}
+\textbf{UCI~322.} Dua rekaman kontinu $\approx$12~jam, 16 sensor Figaro, 100~Hz. Dipakai berkas etilena--CO (4\,208\,261 baris). Kanal~2 rusak pada berkas ini (19.83\,\% sampel $\le0$) sehingga dibuang, dan data $t<1200$~s (pemanasan) tidak dipakai. Rekaman diturunkan ke 1~Hz dan dipotong menjadi jendela 60~s tanpa tumpang tindih. Target adalah rata-rata \textit{set point} jendela (CO, etilena) dan kelas turunan (udara, CO, etilena, campuran; ambang 0.5~ppm). Kelas ini \emph{bukan} label asli dataset.\\
+\textbf{UCI~308.} 58 eksperimen $\times$ 16 sensor, $\Delta R(t)$ 7500 titik per sensor, direduksi ke 250 titik dengan rata-rata blok 30 titik. Target: konsentrasi aseton, etanol, dan kelas gas (udara 8, etanol 15, aseton 15, campuran 20 eksperimen). Grup = 5 \textit{batch}.\\
+\textbf{UCI~270.} 13\,910 sampel dari 10 batch, 6 gas; tiap sampel berisi 128 fitur ringkasan yang disusun sebagai 16 sensor $\times$ 8 deskriptor. Data ini \emph{bukan} sinyal waktu, sehingga sumbu $L$ adalah indeks deskriptor. Target: konsentrasi (ppmv) dan kelas gas.
+
+\section{Pipeline Seragam}
+Urutan dan parameter \emph{sama} untuk ketiga dataset (\texttt{engine.py}):
+\begin{enumerate}
+\item Penghalusan Savitzky--Golay \cite{savitzky_1964}, jendela 11, orde 3, sepanjang sumbu $L$.
+\item Tujuh fitur per sensor: maks, min, rerata, simpangan baku, kemiringan maksimum $\max|\Delta x|$, luas (trapesium), nilai akhir. Dimensi fitur $=7\times$ sensor (Tabel~\ref{tb:data}).
+\item Standardisasi, PCA (3 komponen untuk ditampilkan).
+\item Model dengan hiperparameter tetap: RF (100 pohon), kNN ($k=5$), SVM ($C=10$), linear (regresi Ridge $\alpha=1$ / logistik $C=1$). Tidak ada penalaan terhadap data uji.
+\item Validasi silang berkelompok 5-lipatan, \textit{seed} 2026. Grup: blok waktu berurutan (322), \textit{batch} (308, 270). Jadi data uji selalu berasal dari blok/batch yang tidak dilihat saat latih.
+\item Metrik: RMSE, MAE, $R^2$ (regresi) dan akurasi, F1 makro (klasifikasi), masing-masing dengan baseline (rerata latih / kelas mayoritas latih) pada pembagian yang sama.
+\end{enumerate}
+\textbf{Satu pengecualian.} Pada UCI~270 sumbu $L$ bukan waktu, sehingga baseline dan penghalusan dilewati secara otomatis; langkah lain identik. Konsekuensinya, fitur ``kemiringan'' dan ``luas'' di UCI~270 menjelaskan bentuk profil deskriptor, bukan dinamika waktu.
+
+\section{Hasil}
+\begin{figure*}[t]\centering\includegraphics[width=0.78\textwidth]{fig_overview}\caption{Sinyal terproses, PCA, dan prediksi vs.\ aktual (RF, CV berkelompok) untuk target utama tiap dataset. Baris: UCI 322, 308, 270. Pada UCI~270 sinyal ditampilkan dengan $\mathrm{asinh}$ karena deskriptor pertama berskala jauh lebih besar.}\label{fg:ov}\end{figure*}
+\begin{table*}[t]\centering\caption{Hasil CV berkelompok (5-lipatan). Regresi: RMSE, baseline = rerata latih, $R^2$. Kelas: akurasi, baseline = kelas mayoritas, F1 makro.}\label{tb:bench}\scriptsize\tbl{bench.tex}\end{table*}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{fig_bench}\caption{Skill regresi $=1-\mathrm{RMSE}/\mathrm{RMSE}_{\text{baseline}}$ dan akurasi kelas per model. Nilai skill dipotong di $-1$ untuk keterbacaan (linear UCI~270 konsentrasi lebih buruk dari itu).}\label{fg:bench}\end{figure}
+
+\subsection{UCI 322}
+Pada CO, RF mencapai RMSE \RmseUA{}~ppm ($R^2=\RsqUA{}$) dibanding baseline \DummyUA{}~ppm; model linear paling baik (29.4~ppm, $R^2=0.96$), sedangkan SVM paling lemah (82~ppm). Etilena: SVM 1.44~ppm vs.\ baseline 5.2. Kelas turunan: akurasi 0.85--0.90 (SVM 0.899) vs.\ 0.233. PC1 menjelaskan \PcaoneUA{}\,\% variansi.
+\subsection{UCI 308}
+Aseton: RF 0.0875~ppm ($R^2=0.91$) vs.\ baseline 0.30. Etanol: kNN terbaik (0.144; $R^2=0.81$), RF jauh lebih lemah (0.226; $R^2=0.53$). Kelas gas: RF 0.828, kNN 0.517 (baseline 0.345). Dengan $N=58$ dan 5 batch, selisih antarmodel besar dan tidak stabil; tidak ada uji signifikansi yang dilakukan.
+\subsection{UCI 270}
+Konsentrasi: RF 112~ppmv ($R^2=0.57$) vs.\ baseline 177; kNN dan SVM lebih lemah, sedangkan model linear \emph{lebih buruk daripada baseline} (RMSE 437, $R^2=-5.49$). Kelas gas: linear 0.850, SVM 0.819, RF 0.783 (baseline 0.191). Karena grup = batch, hasil ini mencerminkan generalisasi lintas \textit{drift}, bukan pembagian acak.
+\subsection{Perbandingan lintas dataset}
+Klasifikasi jauh di atas baseline pada ketiganya (akurasi 0.52--0.90). Regresi memberi \textit{skill} tertinggi pada UCI~322 dan UCI~308 aseton; UCI~270 paling lemah, konsisten dengan \textit{drift} antarbatch. Tidak ada model yang terbaik di semua tugas: RF unggul di 308 aseton/kelas, SVM di 322 etilena/kelas, linear di 322 CO dan 270 kelas.
+
+\section{PINN pada UCI 322}\label{sec:pinn}
+Dari pekerjaan sebelumnya (tidak dihitung ulang di sini): model berpandu fisika dengan residu ODE orde-1 + tunda transport (CO 15~s, etilena 18~s dari rentang latih). Dengan label penuh, RMSE CO \PinnCOFull{}~ppm tanpa suku fisika; fisika tidak membantu CO pada label penuh. Pada etilena dengan 3\,\% label, RMSE turun dari \PinnEthThreeNone{} menjadi \PinnEthThreeLam{}~ppm ($\lambda=10^{-3}$, rerata 3 \textit{seed}). Protokol evaluasi PINN (pembagian waktu 1200--24000~s latih, sisanya uji) berbeda dari CV berkelompok di atas, sehingga angkanya \emph{tidak} sebanding langsung dengan Tabel~\ref{tb:bench}.
+
+\section{Dasbor Rust}
+Dasbor (egui/eframe) memanggil \texttt{engine.py} lewat JSON stdin/stdout sehingga GUI dan laporan memakai kode pengolahan yang sama. Fitur: pilih dataset, target, sensor, parameter prapemrosesan, fitur, model, dan grup CV; tab Sinyal, PCA, Model, \textbf{Perbandingan} (tabel Tabel~\ref{tb:bench} dari \texttt{benchmark.json}, dengan tombol benchmark ulang), dan GNUplot (data dan skrip dibuat dari parameter yang sama). Verifikasi: \texttt{--selftest} menjalankan engine dan GNUplot untuk ketiga dataset tanpa galat; tampilan GUI belum diperiksa otomatis.
+
+\section{Keterbatasan}
+\begin{itemize}
+\item Hiperparameter tetap dan tidak dituning; hasil model linear sangat bergantung pada pembagian grup (mis.\ UCI~270 konsentrasi).
+\item UCI~308 hanya 58 sampel; satu \textit{seed}, tanpa interval kepercayaan.
+\item Label kelas UCI~322 turunan dari \textit{set point} (bukan terukur); konsentrasi chamber berbeda dari \textit{set point} akibat tunda dan pencampuran.
+\item Jendela 322 bersebelahan pada batas blok dapat sedikit saling bergantung.
+\item UCI~270 tidak berisi sinyal waktu, sehingga ``pipeline sama'' berarti urutan dan parameter sama, bukan operasi sinyal yang sama bermaknanya.
+\item Penggunaan data: halaman UCI 322 membatasi pada riset non-komersial.
+\end{itemize}
+
+\section{Kesimpulan}
+Satu pipeline dan satu protokol evaluasi dapat diterapkan pada tiga dataset berbeda dengan keluaran berformat sama; semua model mengalahkan baseline pada klasifikasi, sedangkan regresi bergantung pada dataset dan model, dengan pergeseran antarbatch (UCI~270) sebagai kasus tersulit. Berikutnya: penalaan hiperparameter dalam CV bersarang, lebih banyak \textit{seed}, dan penambahan PINN ke protokol berkelompok yang sama.
+
+\section*{Pernyataan Penggunaan Alat Bantu}
+Kode dan draf naskah disusun dengan bantuan asisten AI; penulis bertanggung jawab atas isi, dan seluruh angka dibuat dari \texttt{results/benchmark.json} oleh \texttt{make\_assets.py}.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

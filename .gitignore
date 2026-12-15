@@ -11,3 +11,14 @@ data/intermediate/
 *.synctex.gz
 .pytest_cache/
 docs/refs_pdf/
+gas_dashboard/target/
+gas_dashboard/gnuplot_out/
+gas_dashboard/cache/*.npz
+gas_dashboard/ppt/*.pptx
+gas_dashboard/ppt/out/
+gas_dashboard/ppt/tpl/
+gas_dashboard/ppt/*.png
+gas_dashboard/report/pg-*.png
+gas_dashboard/report/main.out
+gas_dashboard/results/gui_check.png
+gas_dashboard/results/figures/*.png
