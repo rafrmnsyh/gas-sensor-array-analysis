@@ -9,7 +9,7 @@
 \AtBeginDocument{\renewcommand{\IEEEkeywordsname}{Kata Kunci}\renewcommand{\abstractname}{Abstrak}}
 \begin{document}
 \title{Pengolahan Sinyal Seragam untuk Larik Sensor Gas pada Tiga Dataset UCI (322, 308, 270) beserta Dasbor Rust}
-\author{\IEEEauthorblockN{Tera Athena Kirana Mecca (2042251102)\\ Irsyad Wiratama (2042241094)\\ Muhammad Rafly Firmansyah (2042241130)}
+\author{\IEEEauthorblockN{Tera Athena Kirana Mecca (2042251102)\\ Irsyad Wiratama (2042241094)\\ Mochamad Rafly Firmansyah (2042241130)}
 \IEEEauthorblockA{Departemen Teknik Instrumentasi, Fakultas Vokasi, Institut Teknologi Sepuluh Nopember\\
 Laporan gabungan EAS Sistem Pengolahan Sinyal, Ganjil 2026/2027}}
 \maketitle
@@ -71,6 +71,9 @@ Dasbor (egui/eframe) memanggil \texttt{engine.py} lewat JSON stdin/stdout sehing
 
 \section{Kesimpulan}
 Satu pipeline dan satu protokol evaluasi dapat diterapkan pada tiga dataset berbeda dengan keluaran berformat sama; semua model mengalahkan baseline pada klasifikasi, sedangkan regresi bergantung pada dataset dan model, dengan pergeseran antarbatch (UCI~270) sebagai kasus tersulit. Berikutnya: penalaan hiperparameter dalam CV bersarang, lebih banyak \textit{seed}, dan penambahan PINN ke protokol berkelompok yang sama.
+
+\section*{Kontribusi Anggota}
+Tiap anggota mengolah dataset bagiannya masing-masing (UCI 322, 308, 270) memakai pipeline seragam yang sama.
 
 \section*{Pernyataan Penggunaan Alat Bantu}
 Kode dan draf naskah disusun dengan bantuan asisten AI; penulis bertanggung jawab atas isi, dan seluruh angka dibuat dari \texttt{results/benchmark.json} oleh \texttt{make\_assets.py}.

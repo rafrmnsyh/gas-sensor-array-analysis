@@ -65,7 +65,7 @@ settext(s, "TextBox 11", "gas sensor array", 140)
 drop(s, "Group 7", "Freeform 10")
 settext(s, "TextBox 12", "EAS SPS")
 settext(s, "TextBox 13", "UCI 322 · 308 · 270 — pengolahan seragam")
-for k, nm in enumerate(["Tera Athena Kirana Mecca · 2042251102", "Irsyad Wiratama · 2042241094", "Muhammad Rafly Firmansyah · 2042241130"]):
+for k, nm in enumerate(["Tera Athena Kirana Mecca · 2042251102", "Irsyad Wiratama · 2042241094", "Mochamad Rafly Firmansyah · 2042241130"]):
     clone(s, "TextBox 13", nm, dy=-2.4 + 0.65 * k)
 # 2 pendahuluan
 s = S[1]
