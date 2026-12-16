@@ -58,12 +58,14 @@ docs/           ENVIRONMENT_AUDIT, EAS_REQUIREMENT_MATRIX, DATASET_DOCUMENTATION
                 V4_TO_V5_MIGRATION_AUDIT, FINAL_QA_REPORT
 ```
 
-## Kontribusi anggota
-| Anggota | Dataset | Kontribusi |
-|---|---|---|
-| Mochamad Rafly Firmansyah (2042241130) | UCI 322 | Seluruh isi repositori ini |
-| *(belum diisi)* | UCI 308 | — |
-| *(belum diisi)* | UCI 270 | — |
+## Anggota kelompok
+| Nama | NRP |
+|---|---|
+| Tera Athena Kirana Mecca | 2042251102 |
+| Irsyad Wiratama | 2042241094 |
+| Muhammad Rafly Firmansyah | 2042241130 |
+
+Rincian kontribusi per anggota belum diisi. Bagian UCI 322 (PINN, `report/individual`) dikerjakan oleh anggota ke-3; analisis seragam 322/308/270 ada di `gas_dashboard/`.
 
 ## Keterbatasan penting
 - Kit starter dosen (`eas_data.py`, `eas_physics.py`, `eas_pinn.py`) tidak tersedia saat pengerjaan; nama fungsi mengikuti uraian dokumen tetapi tanda tangannya tidak dijamin identik.
