@@ -59,13 +59,13 @@ docs/           ENVIRONMENT_AUDIT, EAS_REQUIREMENT_MATRIX, DATASET_DOCUMENTATION
 ```
 
 ## Anggota kelompok
-| Nama | NRP |
-|---|---|
-| Tera Athena Kirana Mecca | 2042251102 |
-| Irsyad Wiratama | 2042241094 |
-| Mochamad Rafly Firmansyah | 2042241130 |
+| Nama | NRP | Dataset |
+|---|---|---|
+| Tera Athena Kirana Mecca (Kirana) | 2042251102 | UCI 270 |
+| Irsyad Wiratama | 2042241094 | UCI 308 |
+| Mochamad Rafly Firmansyah | 2042241130 | UCI 322 |
 
-**Kontribusi:** tiap anggota mengolah dataset bagiannya masing-masing (UCI 322, 308, 270). Mochamad Rafly Firmansyah mengolah dataset bagiannya (UCI 322: PINN, `report/individual`), menggabungkan hasil olahan ketiga dataset, dan membuat dasbor Rust. Pemetaan nama-dataset untuk 308 dan 270 belum diisi.
+**Kontribusi:** tiap anggota mengolah dataset bagiannya masing-masing (UCI 322, 308, 270). Mochamad Rafly Firmansyah mengolah dataset bagiannya (UCI 322: PINN, `report/individual`), menggabungkan hasil olahan ketiga dataset, dan membuat dasbor Rust.
 
 ## Keterbatasan penting
 - Kit starter dosen (`eas_data.py`, `eas_physics.py`, `eas_pinn.py`) tidak tersedia saat pengerjaan; nama fungsi mengikuti uraian dokumen tetapi tanda tangannya tidak dijamin identik.
