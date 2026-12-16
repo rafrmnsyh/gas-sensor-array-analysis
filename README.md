@@ -65,7 +65,7 @@ docs/           ENVIRONMENT_AUDIT, EAS_REQUIREMENT_MATRIX, DATASET_DOCUMENTATION
 | Irsyad Wiratama | 2042241094 |
 | Mochamad Rafly Firmansyah | 2042241130 |
 
-**Kontribusi:** tiap anggota mengolah dataset bagiannya masing-masing (UCI 322, 308, 270) dengan pipeline seragam yang sama. Bagian UCI 322 (PINN, `report/individual`) dikerjakan Mochamad Rafly Firmansyah. Pemetaan nama-dataset untuk 308 dan 270 belum diisi.
+**Kontribusi:** tiap anggota mengolah dataset bagiannya masing-masing (UCI 322, 308, 270). Mochamad Rafly Firmansyah mengolah dataset bagiannya (UCI 322: PINN, `report/individual`), menggabungkan hasil olahan ketiga dataset, dan membuat dasbor Rust. Pemetaan nama-dataset untuk 308 dan 270 belum diisi.
 
 ## Keterbatasan penting
 - Kit starter dosen (`eas_data.py`, `eas_physics.py`, `eas_pinn.py`) tidak tersedia saat pengerjaan; nama fungsi mengikuti uraian dokumen tetapi tanda tangannya tidak dijamin identik.
