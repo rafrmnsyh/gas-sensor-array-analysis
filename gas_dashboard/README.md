@@ -29,6 +29,15 @@ Jalur default di `src/main.rs` (`D:/Semester 5/...`) dan interpreter Python (`EN
 | `report/main.tex`, `main.pdf` | laporan IEEEtran gabungan (4 hal) |
 | `ppt/build_ppt.py` | membuat PPT dari template + angka JSON (PPT & template tidak di repo: aset berlisensi) |
 
+## Tampilan dasbor
+Tangkapan layar jendela dasbor (tab Sinyal, PCA, Model, GNUplot per dataset, dan Perbandingan) ada di [`screenshots/`](screenshots/).
+
+| UCI 322 | UCI 308 | UCI 270 |
+|---|---|---|
+| ![322](screenshots/Dashboard_UCI_322_4_GNUplot.png) | ![308](screenshots/Dashboard_UCI_308_4_GNUplot.png) | ![270](screenshots/Dashboard_UCI_270_4_GNUplot.png) |
+
+![Perbandingan](screenshots/Dashboard_Perbandingan_3_dataset.png)
+
 ## Keterbatasan (jujur)
 - UCI 308 hanya 58 sampel, satu seed; hasil antar model fluktuatif.
 - Label kelas UCI 322 diturunkan dari set point (ambang 0,5 ppm), bukan label asli.
